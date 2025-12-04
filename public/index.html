@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bicicletas en Santiago</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style> body { margin:0; padding:20px; font-family: Arial; } #map { height: 600px; } </style>
+</head>
+<body>
+  <h1>Bicicletas disponibles en Santiago</h1>
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const map = L.map('map').setView([-33.4489, -70.6693], 13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+    fetch('/api/bicicletas')
+      .then(r => r.json())
+      .then(bicis => {
+        bicis.forEach(b => {
+          L.marker([b.lat, b.lng])
+            .addTo(map)
+            .bindPopup(`<b>${b.color}</b><br>${b.modelo}<br>ID: ${b.id}`);
+        });
+      });
+  </script>
+</body>
+</html>
